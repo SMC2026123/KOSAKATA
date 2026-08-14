@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smapta Nihongo no Benkyoukai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#bc002d; --red-dark:#8b0000; --gold:#d4af37; --cream:#fff8f0; --dark:#2b2b2b; --green:#2e7d32;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:linear-gradient(180deg,#fff8f0,#ffe8e8);color:var(--dark);min-height:100vh;overflow-x:hidden;}
+#app{position:relative;z-index:1;min-height:100vh;}
+
+.main-header{background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;padding:25px 20px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.2);position:relative;}
+.header-content{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;}
+.logo{font-size:48px;}
+.header-text h1{font-size:26px;letter-spacing:1px;}
+.header-text p{font-size:14px;opacity:.9;margin-top:4px;font-weight:300;}
+
+.login-container{display:flex;justify-content:center;align-items:center;padding:40px 20px;min-height:70vh;}
+.login-card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.15);max-width:420px;width:100%;overflow:hidden;border-top:6px solid var(--red);}
+.login-tabs{display:flex;}
+.login-tab-btn{flex:1;padding:14px 8px;background:#f5f5f5;border:none;cursor:pointer;font-size:12.5px;font-weight:600;color:#555;transition:.3s;}
+.login-tab-btn.active{background:var(--red);color:#fff;}
+.login-body{padding:30px 25px;}
+.login-body h3{margin-bottom:18px;color:var(--red-dark);text-align:center;}
+.login-body input{width:100%;padding:12px;margin-bottom:14px;border:1px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit;}
+.login-body input:focus{outline:none;border-color:var(--red);}
+.btn-primary{background:var(--red);color:#fff;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;transition:.3s;}
+.btn-primary:hover{background:var(--red-dark);}
+.btn-primary.full{width:100%;}
+.hint{font-size:12px;color:#888;text-align:center;margin-top:10px;}
+.login-error{margin-top:14px;background:#ffe0e0;color:var(--red-dark);padding:10px;border-radius:8px;font-size:13px;text-align:center;}
+
+.dashboard{max-width:1100px;margin:0 auto;padding:20px;}
+.dashboard-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+.welcome{font-size:15px;}
+.btn-logout{background:#333;color:#fff;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;font-size:13px;}
+.btn-logout:hover{background:#000;}
+
+.tab-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.tab-btn{background:#fff;border:2px solid var(--red);color:var(--red);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600;transition:.25s;}
+.tab-btn.active,.tab-btn:hover{background:var(--red);color:#fff;}
+
+.dashboard-content{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.08);}
+.dashboard-content h2{color:var(--red-dark);margin-bottom:18px;}
+
+.form-card{background:#fff8f0;border:1px dashed var(--red);border-radius:10px;padding:16px;margin-bottom:22px;}
+.form-card h3{margin-bottom:12px;font-size:15px;color:var(--red-dark);}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px;}
+.form-grid input{padding:10px;border:1px solid #ddd;border-radius:6px;font-family:inherit;font-size:13px;}
+
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead{background:var(--red);color:#fff;}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #eee;}
+tbody tr:hover{background:#fff5f5;}
+.empty{text-align:center;color:#999;padding:20px;}
+
+.btn-small{border:none;background:none;cursor:pointer;font-size:16px;margin-right:4px;}
+.btn-edit:hover,.btn-delete:hover{transform:scale(1.2);display:inline-block;}
+.btn-view{background:var(--red);color:#fff;border:none;padding:6px 14px;border-radius:16px;cursor:pointer;font-size:12px;font-weight:600;}
+.btn-view:hover{background:var(--red-dark);}
+.btn-back{background:#eee;color:#333;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-weight:600;margin-bottom:16px;}
+.btn-back:hover{background:#ddd;}
+
+.stat-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+.stat-badge{background:linear-gradient(135deg,#fff,#fff8f0);border:1px solid var(--red);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--red-dark);}
+.stat-badge span{display:block;font-size:20px;color:var(--red);margin-top:2px;}
+
+.motivasi{background:#fff8e1;border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;font-size:13.5px;margin-bottom:18px;color:#5c4a00;}
+
+.search-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-bottom:18px;font-size:14px;font-family:inherit;}
+.search-input:focus{outline:none;border-color:var(--red);}
+
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.vocab-card{border:1px solid #eee;border-left:5px solid var(--red);border-radius:10px;padding:16px;transition:.3s;background:#fff;position:relative;}
+.vocab-jepang{font-size:19px;font-weight:700;margin-bottom:4px;}
+.vocab-pola{font-size:18px;font-weight:700;color:var(--red-dark);margin-bottom:6px;}
+.vocab-romaji{font-size:12px;color:#888;font-style:italic;margin-bottom:6px;}
+.vocab-arti{font-size:14px;font-weight:600;margin-bottom:6px;color:var(--green);}
+.vocab-contoh{font-size:12px;color:#666;margin-bottom:4px;}
+.vocab-ket{font-size:12px;color:#a67c00;margin-bottom:4px;}
+.vocab-date{font-size:10px;color:#bbb;margin-top:8px;}
+.card-actions{position:absolute;top:12px;right:12px;}
+
+.quiz-select{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.btn-category{background:#fff;border:2px solid var(--red);color:var(--red-dark);padding:16px 22px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600;transition:.3s;}
+.btn-category:hover{background:var(--red);color:#fff;}
+
+.flashcard{background:linear-gradient(135deg,#fff,#fff8f0);border:2px solid var(--red);border-radius:16px;padding:50px 20px;text-align:center;cursor:pointer;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:20px 0;box-shadow:0 6px 20px rgba(0,0,0,.1);}
+.flashcard-front{font-size:32px;font-weight:700;color:var(--red-dark);margin-bottom:14px;}
+.flashcard-hint{font-size:13px;color:#aaa;}
+.flashcard-back{font-size:16px;color:#333;animation:fadeIn .4s;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.quiz-controls{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.btn-secondary{background:#eee;color:#333;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;}
+
+.sakura{position:fixed;top:-40px;z-index:0;pointer-events:none;opacity:.85;animation:fall linear infinite;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(110vh) rotate(360deg);}}
+
+.loading-box{text-align:center;padding:60px 20px;color:var(--red-dark);font-size:15px;}
+
+footer{text-align:center;padding:20px;font-size:12px;color:#999;position:relative;z-index:1;}
+
+@media (max-width:600px){
+  .header-text h1{font-size:19px;}
+  .dashboard-content{padding:16px;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer>🌸 Dibuat untuk Ekskul Bahasa Jepang — Smapta Nihongo no Benkyoukai 🌸</footer>
+
+<!-- Supabase client library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ================= KONFIGURASI SUPABASE =================
+   GANTI dua nilai di bawah ini dengan punya project Supabase kamu sendiri.
+   Ambil dari: Project Settings > API > Project URL & anon public key.
+*/
+const SUPABASE_URL = 'https://lfnnhlvzjpauwuhnurkm.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxmbm5obHZ6anBhdXd1aG51cmttIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3MjUyMzAsImV4cCI6MjEwMjMwMTIzMH0.-IG3y0o9gHpRBAq1uEpDJhft7v7csrSHY58bFJzjqMQ';
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/* Akun admin masih hardcode di kode (tidak perlu tabel khusus) */
+const ADMIN_ACCOUNT = { username: 'admin', password: 'smapta123' };
+
+/* ================= STATE ================= */
+let loginMode = 'siswa-login';
+let loginError = '';
+
+let currentSiswaTab = 'benda';
+let searchQuery = '';
+let myVocabCache = emptyVocabObj();
+
+// admin state
+let adminView = 'list'; // 'list' atau 'detail'
+let selectedStudent = null;
+let adminDetailTab = 'benda';
+let adminSearchQuery = '';
+let adminStudentsCache = [];
+let adminDetailVocabCache = emptyVocabObj();
+
+// quiz state
+let quizCategory = null;
+let quizCurrent = null;
+let quizRevealed = false;
+
+/* ================= HELPER ================= */
+function todayStr(){
+  const d = new Date();
+  return d.toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'});
+}
+function getSession(){ const s = sessionStorage.getItem('spnb_session'); return s ? JSON.parse(s) : null; }
+function setSession(obj){ sessionStorage.setItem('spnb_session', JSON.stringify(obj)); }
+function categoryLabel(c){ return {benda:'Kata Benda',sifat:'Kata Sifat',kerja:'Kata Kerja',bunpou:'Bunpou (Tata Bahasa)'}[c]; }
+function categoryIcon(c){ return {benda:'📦',sifat:'🎨',kerja:'🏃',bunpou:'📖'}[c]; }
+function totalVocabCount(vocabObj){
+  return (vocabObj.benda?.length||0)+(vocabObj.sifat?.length||0)+(vocabObj.kerja?.length||0)+(vocabObj.bunpou?.length||0);
+}
+function emptyVocabObj(){ return {benda:[],sifat:[],kerja:[],bunpou:[]}; }
+function loadingHtml(){ return `<div class="loading-box">⏳ Memuat data dari server...</div>`; }
+
+function groupVocabRows(rows){
+  const g = emptyVocabObj();
+  (rows||[]).forEach(r=>{
+    if(!g[r.category]) return;
+    g[r.category].push({
+      id: r.id, jepang: r.jepang, romaji: r.romaji, arti: r.arti, contoh: r.contoh,
+      pola: r.pola, ket: r.ket, createdAt: r.tanggal
+    });
+  });
+  return g;
+}
+
+/* ================= AKSES DATA SUPABASE ================= */
+async function fetchMyVocab(username){
+  const { data, error } = await sb.from('vocab').select('*').eq('username', username).order('created_at', {ascending:true});
+  if(error){ console.error(error); alert('Gagal memuat data dari server: '+error.message); return emptyVocabObj(); }
+  return groupVocabRows(data);
+}
+
+async function fetchStudentsWithCounts(){
+  const { data: students, error: e1 } = await sb.from('students').select('id,name,kelas,username,created_at').order('created_at', {ascending:true});
+  if(e1){ console.error(e1); alert('Gagal memuat data siswa: '+e1.message); return []; }
+  const { data: vocabRows, error: e2 } = await sb.from('vocab').select('username,category');
+  if(e2){ console.error(e2); }
+  const counts = {};
+  (vocabRows||[]).forEach(r=>{
+    counts[r.username] = counts[r.username] || {benda:0,sifat:0,kerja:0,bunpou:0};
+    counts[r.username][r.category]++;
+  });
+  return (students||[]).map(s=>({...s, counts: counts[s.username]||{benda:0,sifat:0,kerja:0,bunpou:0}}));
+}
+
+/* ================= RENDER UTAMA ================= */
+function render(){
+  const session = getSession();
+  const app = document.getElementById('app');
+  if(!session){
+    app.innerHTML = loginTemplate();
+  } else if(session.role === 'admin'){
+    app.innerHTML = adminTemplate();
+  } else {
+    app.innerHTML = siswaTemplate(currentSiswaTab);
+  }
+  const searchEl = document.getElementById('vocab-search');
+  if(searchEl){ searchEl.focus(); searchEl.setSelectionRange(searchEl.value.length, searchEl.value.length); }
+  const adminSearchEl = document.getElementById('admin-search');
+  if(adminSearchEl){ adminSearchEl.focus(); adminSearchEl.setSelectionRange(adminSearchEl.value.length, adminSearchEl.value.length); }
+}
+
+function commonHeader(){
+  return `
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">⛩️</div>
+      <div class="header-text">
+        <h1>スマプタ日本語の勉強会</h1>
+        <p>Smapta Nihongo no Benkyoukai</p>
+      </div>
+    </div>
+  </header>`;
+}
+
+/* ================= LOGIN ================= */
+function loginTemplate(){
+  return `
+  ${commonHeader()}
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-tabs">
+        <button class="login-tab-btn ${loginMode==='siswa-login'?'active':''}" onclick="switchLoginMode('siswa-login')">🎓 Login Siswa</button>
+        <button class="login-tab-btn ${loginMode==='siswa-daftar'?'active':''}" onclick="switchLoginMode('siswa-daftar')">📝 Daftar</button>
+        <button class="login-tab-btn ${loginMode==='admin'?'active':''}" onclick="switchLoginMode('admin')">🔑 Admin</button>
+      </div>
+      <div class="login-body">
+        ${loginMode==='admin' ? adminLoginForm() : loginMode==='siswa-daftar' ? siswaRegisterForm() : siswaLoginForm()}
+        ${loginError ? `<div class="login-error">⚠️ ${loginError}</div>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function adminLoginForm(){
+  return `
+    <h3>🔑 Login Admin</h3>
+    <input type="text" id="admin-username" placeholder="Username">
+    <input type="password" id="admin-password" placeholder="Password">
+    <button class="btn-primary full" onclick="doAdminLogin()">Masuk sebagai Admin</button>`;
+}
+function siswaLoginForm(){
+  return `
+    <h3>🎓 Login Siswa</h3>
+    <input type="text" id="siswa-username" placeholder="Username">
+    <input type="password" id="siswa-password" placeholder="Password">
+    <button class="btn-primary full" onclick="doSiswaLogin()">Masuk</button>
+    <p class="hint">Belum punya akun? Klik "Daftar" di atas.</p>`;
+}
+function siswaRegisterForm(){
+  return `
+    <h3>📝 Daftar Akun Siswa</h3>
+    <input type="text" id="reg-name" placeholder="Nama Lengkap">
+    <input type="text" id="reg-kelas" placeholder="Kelas (mis: X IPA 1)">
+    <input type="text" id="reg-username" placeholder="Buat Username">
+    <input type="password" id="reg-password" placeholder="Buat Password">
+    <input type="password" id="reg-confirm" placeholder="Konfirmasi Password">
+    <button class="btn-primary full" onclick="doSiswaRegister()">Daftar Sekarang</button>`;
+}
+
+function switchLoginMode(mode){ loginMode = mode; loginError=''; render(); }
+
+async function doAdminLogin(){
+  const u = document.getElementById('admin-username').value.trim();
+  const p = document.getElementById('admin-password').value;
+  if(u === ADMIN_ACCOUNT.username && p === ADMIN_ACCOUNT.password){
+    loginError='';
+    setSession({role:'admin', username:u, name:'Admin'});
+    adminView='list'; selectedStudent=null;
+    document.getElementById('app').innerHTML = loadingHtml();
+    adminStudentsCache = await fetchStudentsWithCounts();
+    render();
+  } else { loginError = 'Username atau password admin salah!'; render(); }
+}
+
+async function doSiswaRegister(){
+  const name = document.getElementById('reg-name').value.trim();
+  const kelas = document.getElementById('reg-kelas').value.trim();
+  const username = document.getElementById('reg-username').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const confirm = document.getElementById('reg-confirm').value;
+  if(!name||!kelas||!username||!password){ loginError='Semua field wajib diisi!'; render(); return; }
+  if(password !== confirm){ loginError='Password dan konfirmasi tidak sama!'; render(); return; }
+
+  const { data: existing, error: checkErr } = await sb.from('students').select('id').eq('username', username).limit(1);
+  if(checkErr){ loginError='Gagal terhubung ke server: '+checkErr.message; render(); return; }
+  if(existing && existing.length>0){ loginError='Username sudah digunakan!'; render(); return; }
+
+  const { error: insertErr } = await sb.from('students').insert({name, kelas, username, password});
+  if(insertErr){ loginError='Gagal mendaftar: '+insertErr.message; render(); return; }
+
+  loginError=''; loginMode='siswa-login';
+  alert('Pendaftaran berhasil! Silakan login.');
+  render();
+}
+
+async function doSiswaLogin(){
+  const username = document.getElementById('siswa-username').value.trim();
+  const password = document.getElementById('siswa-password').value;
+  document.getElementById('app').innerHTML = loadingHtml();
+
+  const { data, error } = await sb.from('students').select('*').eq('username', username).eq('password', password).limit(1);
+  if(error){ loginError='Gagal terhubung ke server: '+error.message; render(); return; }
+  if(data && data.length>0){
+    const student = data[0];
+    loginError='';
+    setSession({role:'siswa', username:student.username, name:student.name, kelas:student.kelas});
+    currentSiswaTab='benda';
+    myVocabCache = await fetchMyVocab(student.username);
+    render();
+  } else {
+    loginError='Username atau password salah / belum terdaftar!';
+    render();
+  }
+}
+
+function doLogout(){
+  sessionStorage.removeItem('spnb_session');
+  currentSiswaTab='benda'; quizCategory=null; quizCurrent=null;
+  adminView='list'; selectedStudent=null;
+  loginMode='siswa-login'; searchQuery=''; loginError='';
+  myVocabCache = emptyVocabObj();
+  adminStudentsCache = [];
+  render();
+}
+
+/* ================= NAV TAB SISWA ================= */
+function navTabsSiswa(active){
+  const tabs = [{k:'benda',l:'📦 Kata Benda'},{k:'sifat',l:'🎨 Kata Sifat'},{k:'kerja',l:'🏃 Kata Kerja'},{k:'bunpou',l:'📖 Bunpou'},{k:'latihan',l:'🎯 Uji Diri'}];
+  return `<nav class="tab-nav">${tabs.map(t=>`<button class="tab-btn ${active===t.k?'active':''}" onclick="switchSiswaTab('${t.k}')">${t.l}</button>`).join('')}</nav>`;
+}
+function switchSiswaTab(key){
+  currentSiswaTab=key; searchQuery=''; quizCategory=null; quizCurrent=null;
+  render();
+}
+
+/* ================= SISWA DASHBOARD ================= */
+function siswaTemplate(tab){
+  let content = tab==='latihan' ? siswaLatihanSection() : siswaVocabSection(tab);
+  const session = getSession();
+  return `
+  ${commonHeader()}
+  <div class="dashboard">
+    <div class="dashboard-topbar">
+      <div class="welcome">👋 Selamat datang, <strong>${session.name}</strong> (${session.kelas||''})</div>
+      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+    ${navTabsSiswa(tab)}
+    <div class="dashboard-content">${content}</div>
+  </div>`;
+}
+
+function motivasiText(total){
+  if(total===0) return 'Yuk mulai simpan kosakata pertamamu! Setiap kata yang kamu hapal, catat di sini biar makin melekat 💪';
+  if(total<10) return `Kamu udah nyimpen ${total} kosakata! Terus semangat ya~ 🔥`;
+  if(total<30) return `Mantap! ${total} kosakata udah kamu kumpulin. Konsisten terus! 🌸`;
+  return `Luar biasa! ${total} kosakata udah kamu hapal dan simpan. Kamu keren banget! 🏆`;
+}
+
+function siswaVocabSection(category){
+  const myVocab = myVocabCache;
+  const list = myVocab[category] || [];
+  const search = (searchQuery||'').toLowerCase();
+  const isBunpou = category==='bunpou';
+  const filtered = list.filter(item=>{
+    if(isBunpou) return item.pola.toLowerCase().includes(search) || item.arti.toLowerCase().includes(search);
+    return item.jepang.toLowerCase().includes(search) || (item.romaji||'').toLowerCase().includes(search) || item.arti.toLowerCase().includes(search);
+  });
+
+  const formHtml = isBunpou ? `
+    <div class="form-card">
+      <h3>+ Simpan Pola Bunpou Baru</h3>
+      <div class="form-grid">
+        <input type="text" id="new-pola" placeholder="Pola Kalimat (mis: 〜は〜です)">
+        <input type="text" id="new-arti-bunpou" placeholder="Arti/Fungsi">
+        <input type="text" id="new-contoh-bunpou" placeholder="Contoh Kalimat">
+        <input type="text" id="new-ket" placeholder="Catatan Tambahan (opsional)">
+      </div>
+      <button class="btn-primary" onclick="addMyBunpou()">💾 Simpan ke Bank Bunpou</button>
+    </div>` : `
+    <div class="form-card">
+      <h3>+ Simpan Kosakata Baru</h3>
+      <div class="form-grid">
+        <input type="text" id="new-jepang" placeholder="Kanji/Kana (mis: 私 (わたし))">
+        <input type="text" id="new-romaji" placeholder="Romaji (mis: watashi)">
+        <input type="text" id="new-arti" placeholder="Arti (mis: saya)">
+        <input type="text" id="new-contoh" placeholder="Contoh Kalimat (opsional)">
+      </div>
+      <button class="btn-primary" onclick="addMyVocab('${category}')">💾 Simpan ke Bank ${categoryLabel(category)}</button>
+    </div>`;
+
+  const cards = filtered.slice().reverse().map(item=>{
+    if(isBunpou){
+      return `
+      <div class="vocab-card">
+        <div class="card-actions">
+          <button class="btn-small btn-edit" onclick="editMyVocabPrompt('bunpou','${item.id}')">✏️</button>
+          <button class="btn-small btn-delete" onclick="deleteMyVocab('bunpou','${item.id}')">🗑️</button>
+        </div>
+        <div class="vocab-pola">${item.pola}</div>
+        <div class="vocab-arti">${item.arti}</div>
+        ${item.contoh?`<div class="vocab-contoh">📝 ${item.contoh}</div>`:''}
+        ${item.ket?`<div class="vocab-ket">💡 ${item.ket}</div>`:''}
+        <div class="vocab-date">Disimpan: ${item.createdAt||'-'}</div>
+      </div>`;
+    }
+    return `
+      <div class="vocab-card">
+        <div class="card-actions">
+          <button class="btn-small btn-edit" onclick="editMyVocabPrompt('${category}','${item.id}')">✏️</button>
+          <button class="btn-small btn-delete" onclick="deleteMyVocab('${category}','${item.id}')">🗑️</button>
+        </div>
+        <div class="vocab-jepang">${item.jepang}</div>
+        <div class="vocab-romaji">${item.romaji}</div>
+        <div class="vocab-arti">${item.arti}</div>
+        ${item.contoh?`<div class="vocab-contoh">📝 ${item.contoh}</div>`:''}
+        <div class="vocab-date">Disimpan: ${item.createdAt||'-'}</div>
+      </div>`;
+  }).join('');
+
+  return `
+    <h2>${categoryIcon(category)} Bank ${categoryLabel(category)} Kamu</h2>
+    <div class="motivasi">📚 Total tersimpan di kategori ini: <strong>${list.length}</strong> ${isBunpou?'pola':'kata'}</div>
+    ${formHtml}
+    <input type="text" id="vocab-search" class="search-input" placeholder="🔍 Cari di bank kosakatamu..." value="${searchQuery||''}" oninput="updateSearch(this.value)">
+    <div class="vocab-grid">${cards || '<p class="empty">Belum ada yang disimpan di kategori ini. Yuk mulai tambahkan!</p>'}</div>`;
+}
+
+async function addMyVocab(category){
+  const session = getSession();
+  const jepang = document.getElementById('new-jepang').value.trim();
+  const romaji = document.getElementById('new-romaji').value.trim();
+  const arti = document.getElementById('new-arti').value.trim();
+  const contoh = document.getElementById('new-contoh').value.trim();
+  if(!jepang || !arti){ alert('Kanji/Kana dan Arti wajib diisi!'); return; }
+
+  const { error } = await sb.from('vocab').insert({
+    username: session.username, category, jepang, romaji, arti, contoh, tanggal: todayStr()
+  });
+  if(error){ alert('Gagal menyimpan: '+error.message); return; }
+  myVocabCache = await fetchMyVocab(session.username);
+  render();
+}
+
+async function addMyBunpou(){
+  const session = getSession();
+  const pola = document.getElementById('new-pola').value.trim();
+  const arti = document.getElementById('new-arti-bunpou').value.trim();
+  const contoh = document.getElementById('new-contoh-bunpou').value.trim();
+  const ket = document.getElementById('new-ket').value.trim();
+  if(!pola || !arti){ alert('Pola dan Arti wajib diisi!'); return; }
+
+  const { error } = await sb.from('vocab').insert({
+    username: session.username, category:'bunpou', pola, arti, contoh, ket, tanggal: todayStr()
+  });
+  if(error){ alert('Gagal menyimpan: '+error.message); return; }
+  myVocabCache = await fetchMyVocab(session.username);
+  render();
+}
+
+async function editMyVocabPrompt(category, id){
+  const session = getSession();
+  const item = myVocabCache[category].find(v=>v.id===id);
+  if(!item) return;
+  let updates;
+  if(category==='bunpou'){
+    const pola = prompt('Pola Kalimat:', item.pola); if(pola===null) return;
+    const arti = prompt('Arti/Fungsi:', item.arti); if(arti===null) return;
+    const contoh = prompt('Contoh Kalimat:', item.contoh); if(contoh===null) return;
+    const ket = prompt('Catatan Tambahan:', item.ket); if(ket===null) return;
+    updates = {pola, arti, contoh, ket};
+  } else {
+    const jepang = prompt('Kanji/Kana:', item.jepang); if(jepang===null) return;
+    const romaji = prompt('Romaji:', item.romaji); if(romaji===null) return;
+    const arti = prompt('Arti:', item.arti); if(arti===null) return;
+    const contoh = prompt('Contoh Kalimat:', item.contoh); if(contoh===null) return;
+    updates = {jepang, romaji, arti, contoh};
+  }
+  const { error } = await sb.from('vocab').update(updates).eq('id', id);
+  if(error){ alert('Gagal mengubah: '+error.message); return; }
+  myVocabCache = await fetchMyVocab(session.username);
+  render();
+}
+
+async function deleteMyVocab(category, id){
+  if(!confirm('Yakin ingin menghapus kosakata ini dari bank kamu?')) return;
+  const session = getSession();
+  const { error } = await sb.from('vocab').delete().eq('id', id);
+  if(error){ alert('Gagal menghapus: '+error.message); return; }
+  myVocabCache = await fetchMyVocab(session.username);
+  render();
+}
+
+function updateSearch(val){ searchQuery = val; render(); }
+
+/* ================= LATIHAN / UJI DIRI (dari bank pribadi siswa) ================= */
+function siswaLatihanSection(){
+  const myVocab = myVocabCache;
+
+  if(!quizCategory){
+    return `
+      <h2>🎯 Uji Diri</h2>
+      <p style="margin-bottom:10px;color:#666;">Pilih kategori untuk mereview kosakata yang sudah kamu simpan sendiri:</p>
+      <div class="quiz-select">
+        <button class="btn-category" onclick="startQuiz('benda')">📦 Kata Benda (${myVocab.benda.length})</button>
+        <button class="btn-category" onclick="startQuiz('sifat')">🎨 Kata Sifat (${myVocab.sifat.length})</button>
+        <button class="btn-category" onclick="startQuiz('kerja')">🏃 Kata Kerja (${myVocab.kerja.length})</button>
+        <button class="btn-category" onclick="startQuiz('bunpou')">📖 Bunpou (${myVocab.bunpou.length})</button>
+      </div>`;
+  }
+
+  const list = myVocab[quizCategory];
+  if(list.length===0){
+    return `<p class="empty">Kamu belum menyimpan apa pun di kategori ini. Simpan dulu beberapa kosakata ya!</p><button class="btn-secondary" onclick="quizCategory=null;render()">⬅ Kembali</button>`;
+  }
+  if(!quizCurrent) pickRandomQuiz();
+  const isBunpou = quizCategory==='bunpou';
+  const front = isBunpou ? quizCurrent.pola : quizCurrent.jepang;
+  const back = quizCurrent.arti;
+  const extra = isBunpou ? quizCurrent.contoh : `${quizCurrent.romaji}${quizCurrent.contoh?' — '+quizCurrent.contoh:''}`;
+
+  return `
+    <h2>🎯 Uji Diri - ${categoryLabel(quizCategory)}</h2>
+    <p style="font-size:13px;color:#888;margin-bottom:10px;">Coba tebak dulu artinya, baru klik kartu buat cek jawaban!</p>
+    <div class="flashcard" onclick="revealQuiz()">
+      <div class="flashcard-front">${front}</div>
+      ${quizRevealed ? `<div class="flashcard-back"><strong>${back}</strong><br><small>${extra||''}</small></div>` : '<div class="flashcard-hint">👆 Klik kartu untuk lihat jawaban</div>'}
+    </div>
+    <div class="quiz-controls">
+      <button class="btn-secondary" onclick="quizCategory=null; quizCurrent=null; render()">⬅ Kembali</button>
+      <button class="btn-primary" onclick="nextQuiz()">Selanjutnya ➡</button>
+    </div>`;
+}
+function startQuiz(category){ quizCategory=category; quizCurrent=null; quizRevealed=false; render(); }
+function pickRandomQuiz(){
+  const list = myVocabCache[quizCategory];
+  quizCurrent = list[Math.floor(Math.random()*list.length)];
+  quizRevealed = false;
+}
+function revealQuiz(){ quizRevealed=true; render(); }
+function nextQuiz(){ pickRandomQuiz(); render(); }
+
+/* ================= ADMIN DASHBOARD (VIEW & MONITOR SAJA) ================= */
+function adminTemplate(){
+  const content = adminView==='detail' ? adminDetailSection() : adminListSection();
+  return `
+  ${commonHeader()}
+  <div class="dashboard">
+    <div class="dashboard-topbar">
+      <div class="welcome">👋 Selamat datang, <strong>Admin</strong></div>
+      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+    <div class="dashboard-content">${content}</div>
+  </div>`;
+}
+
+function adminListSection(){
+  const students = adminStudentsCache;
+  const search = (adminSearchQuery||'').toLowerCase();
+  const filtered = students.filter(s=> s.name.toLowerCase().includes(search) || s.username.toLowerCase().includes(search) || s.kelas.toLowerCase().includes(search));
+
+  let totalSemua = 0;
+  const rows = filtered.map(s=>{
+    const c = s.counts;
+    const total = c.benda+c.sifat+c.kerja+c.bunpou;
+    totalSemua += total;
+    return `
+    <tr>
+      <td>${s.name}</td>
+      <td>${s.kelas}</td>
+      <td>${s.username}</td>
+      <td>📦${c.benda} 🎨${c.sifat} 🏃${c.kerja} 📖${c.bunpou}</td>
+      <td><strong>${total}</strong></td>
+      <td>
+        <button class="btn-view" onclick="viewStudentDetail('${s.username}')">👁️ Lihat Detail</button>
+        <button class="btn-small btn-delete" onclick="deleteStudent('${s.username}')" title="Hapus siswa">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <h2 style="margin-bottom:0;">👥 Pantau Kosakata Siswa</h2>
+      <button class="btn-back" style="margin-bottom:0;" onclick="refreshAdminList()">🔄 Refresh</button>
+    </div>
+    <div style="height:14px;"></div>
+    <div class="stat-badges">
+      <div class="stat-badge">Total Siswa Terdaftar<span>${students.length}</span></div>
+      <div class="stat-badge">Total Kosakata Semua Siswa<span>${totalSemua}</span></div>
+    </div>
+    <input type="text" id="admin-search" class="search-input" placeholder="🔍 Cari siswa berdasarkan nama/username/kelas..." value="${adminSearchQuery||''}" oninput="updateAdminSearch(this.value)">
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nama</th><th>Kelas</th><th>Username</th><th>Rincian Kategori</th><th>Total</th><th>Aksi</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="6" class="empty">Belum ada siswa terdaftar</td></tr>'}</tbody>
+    </table></div>`;
+}
+
+function updateAdminSearch(val){ adminSearchQuery = val; render(); }
+
+async function refreshAdminList(){
+  document.getElementById('app').innerHTML = loadingHtml();
+  adminStudentsCache = await fetchStudentsWithCounts();
+  render();
+}
+
+async function viewStudentDetail(username){
+  selectedStudent = username;
+  adminView = 'detail';
+  adminDetailTab = 'benda';
+  document.getElementById('app').innerHTML = loadingHtml();
+  adminDetailVocabCache = await fetchMyVocab(username);
+  render();
+}
+
+function adminDetailSection(){
+  const student = adminStudentsCache.find(s=>s.username===selectedStudent);
+  if(!student){
+    return `<p class="empty">Data siswa tidak ditemukan.</p><button class="btn-back" onclick="backToList()">⬅ Kembali</button>`;
+  }
+  const vocab = adminDetailVocabCache;
+  const tabs = [{k:'benda',l:'📦 Kata Benda'},{k:'sifat',l:'🎨 Kata Sifat'},{k:'kerja',l:'🏃 Kata Kerja'},{k:'bunpou',l:'📖 Bunpou'}];
+  const navHtml = `<nav class="tab-nav">${tabs.map(t=>`<button class="tab-btn ${adminDetailTab===t.k?'active':''}" onclick="switchAdminDetailTab('${t.k}')">${t.l} (${vocab[t.k].length})</button>`).join('')}</nav>`;
+
+  const list = vocab[adminDetailTab];
+  const isBunpou = adminDetailTab==='bunpou';
+  const cards = list.slice().reverse().map(item=>{
+    if(isBunpou){
+      return `
+      <div class="vocab-card">
+        <div class="vocab-pola">${item.pola}</div>
+        <div class="vocab-arti">${item.arti}</div>
+        ${item.contoh?`<div class="vocab-contoh">📝 ${item.contoh}</div>`:''}
+        ${item.ket?`<div class="vocab-ket">💡 ${item.ket}</div>`:''}
+        <div class="vocab-date">Disimpan: ${item.createdAt||'-'}</div>
+      </div>`;
+    }
+    return `
+      <div class="vocab-card">
+        <div class="vocab-jepang">${item.jepang}</div>
+        <div class="vocab-romaji">${item.romaji}</div>
+        <div class="vocab-arti">${item.arti}</div>
+        ${item.contoh?`<div class="vocab-contoh">📝 ${item.contoh}</div>`:''}
+        <div class="vocab-date">Disimpan: ${item.createdAt||'-'}</div>
+      </div>`;
+  }).join('');
+
+  return `
+    <button class="btn-back" onclick="backToList()">⬅ Kembali ke Daftar Siswa</button>
+    <h2>👁️ Detail Kosakata: ${student.name}</h2>
+    <p style="color:#888;font-size:13px;margin-bottom:16px;">Kelas: ${student.kelas} | Username: ${student.username} | Total kosakata: <strong>${totalVocabCount(vocab)}</strong></p>
+    ${navHtml}
+    <div class="vocab-grid">${cards || '<p class="empty">Siswa ini belum menyimpan apa pun di kategori ini.</p>'}</div>`;
+}
+
+function switchAdminDetailTab(key){ adminDetailTab=key; render(); }
+
+async function backToList(){
+  adminView='list'; selectedStudent=null;
+  document.getElementById('app').innerHTML = loadingHtml();
+  adminStudentsCache = await fetchStudentsWithCounts();
+  render();
+}
+
+async function deleteStudent(username){
+  if(!confirm('Yakin hapus siswa ini beserta semua kosakata yang sudah disimpan?')) return;
+  document.getElementById('app').innerHTML = loadingHtml();
+  await sb.from('vocab').delete().eq('username', username);
+  await sb.from('students').delete().eq('username', username);
+  adminStudentsCache = await fetchStudentsWithCounts();
+  render();
+}
+
+/* ================= EFEK SAKURA ================= */
+function createSakura(){
+  for(let i=0;i<12;i++){
+    const s = document.createElement('div');
+    s.className='sakura';
+    s.textContent='🌸';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.fontSize = (14 + Math.random()*14) + 'px';
+    s.style.animationDuration = (8 + Math.random()*10) + 's';
+    s.style.animationDelay = (Math.random()*10) + 's';
+    document.body.appendChild(s);
+  }
+}
+
+/* ================= INIT ================= */
+async function boot(){
+  createSakura();
+  const session = getSession();
+  document.getElementById('app').innerHTML = loadingHtml();
+  if(session && session.role === 'siswa'){
+    myVocabCache = await fetchMyVocab(session.username);
+  } else if(session && session.role === 'admin'){
+    adminStudentsCache = await fetchStudentsWithCounts();
+  }
+  render();
+}
+boot();
+</script>
+</body>
+</html>
